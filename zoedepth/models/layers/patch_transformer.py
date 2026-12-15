@@ -42,7 +42,7 @@ class PatchTransformerEncoder(nn.Module):
         encoder_layers = nn.TransformerEncoderLayer(
             embedding_dim, num_heads, dim_feedforward=1024)
         self.transformer_encoder = nn.TransformerEncoder(
-            encoder_layers, num_layers=4)  # takes shape S,N,E
+            encoder_layers, num_layers=4, enable_nested_tensor=False)  # takes shape S,N,E
 
         self.embedding_convPxP = nn.Conv2d(in_channels, embedding_dim,
                                            kernel_size=patch_size, stride=patch_size, padding=0)

@@ -46,6 +46,18 @@ def load_state_dict(model, state_dict):
 
         state[k] = v
 
+    # Newer timm recomputes these BEiT indices as non-persistent buffers.
+    persisted = model.state_dict()
+    buffers = dict(model.named_buffers())
+    for name in state.keys() - persisted.keys():
+        if (
+            name.startswith(("core.core.pretrained.model.blocks.", "module.core.core.pretrained.model.blocks."))
+            and name.endswith(".attn.relative_position_index")
+            and name in buffers
+            and torch.equal(state[name], buffers[name])
+        ):
+            del state[name]
+
     model.load_state_dict(state)
     print("Loaded successfully")
     return model
