@@ -35,7 +35,7 @@ from pprint import pprint
 
 
 # Trigger reload of MiDaS
-torch.hub.help("intel-isl/MiDaS", "DPT_BEiT_L_384", force_reload=True) 
+torch.hub.help("michael-hoss/MiDaS:mdsp-timm-1.0.32", "DPT_BEiT_L_384", force_reload=True) 
 
 
 model = torch.hub.load(".", "ZoeD_K", source="local", pretrained=True)
